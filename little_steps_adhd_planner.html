@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#20242d">
+<title>Little Steps — ADHD Planner</title>
+<style>
+:root{--bg:#171a21;--panel:#222631;--panel2:#2b303d;--text:#f4f2f8;--muted:#a9adba;--accent:#a6d6b6;--accent2:#d5c4f3;--line:#3a4050;--danger:#ff9c9c;--shadow:0 14px 38px #0003}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;transition:background .25s,color .25s}
+body[data-theme="calm"]{--bg:#17231f;--panel:#22332c;--panel2:#2d4037;--accent:#a6d6b6;--accent2:#d4e8d9;--line:#3b5146}
+body[data-theme="focus"]{--bg:#172333;--panel:#223349;--panel2:#2c4057;--accent:#8dc5f5;--accent2:#d4e8fa;--line:#3c526b}
+body[data-theme="overwhelmed"]{--bg:#25252d;--panel:#33333e;--panel2:#40404c;--accent:#c6c1d3;--accent2:#e5e1ed;--line:#51515e}
+body[data-theme="energetic"]{--bg:#30231e;--panel:#49352c;--panel2:#5b4336;--accent:#ffbf70;--accent2:#ffe0b5;--line:#6a5141}
+body[data-theme="cozy"]{--bg:#30271f;--panel:#514033;--panel2:#64503e;--accent:#e8c99d;--accent2:#f3e6d5;--line:#6b5846}
+body[data-theme="low"]{--bg:#1c1e2e;--panel:#292c40;--panel2:#353951;--accent:#a5a9d5;--accent2:#e0e1f4;--line:#454963}
+body[data-theme="light"]{--bg:#f2f3f7;--panel:#fff;--panel2:#eaedf3;--text:#252936;--muted:#666d7b;--accent:#477e64;--accent2:#65538a;--line:#d9dde6;--shadow:0 12px 30px #20263a12}
+body[data-theme="pastel"]{--bg:#f5eff8;--panel:#fffaff;--panel2:#eee4f4;--text:#342b3d;--muted:#776d80;--accent:#8665a5;--accent2:#a36c89;--line:#e1d5e8;--shadow:0 12px 30px #47305212}
+body[data-theme="adaptive"]{--bg:#171a21}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:9px 13px}button:hover{filter:brightness(1.08)}button.primary{background:var(--accent);color:#17221b;border-color:transparent;font-weight:700}button.ghost{background:transparent}button.danger{color:var(--danger)}button:disabled{opacity:.45;cursor:not-allowed}
+input,textarea,select{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:11px;padding:10px 12px;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--accent)}textarea{resize:vertical;min-height:80px}
+.wrap{max-width:1180px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}.brand{display:flex;gap:12px;align-items:center}.logo{width:46px;height:46px;border-radius:15px;background:var(--panel2);display:grid;place-items:center;font-size:25px}.brand h1{font-size:22px;margin:0}.sub{color:var(--muted);font-size:13px}.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+.hero{background:linear-gradient(135deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;justify-content:space-between;align-items:center;gap:18px;box-shadow:var(--shadow);margin-bottom:18px}.hero h2{margin:0 0 5px;font-size:clamp(22px,4vw,32px)}.hero p{margin:0;color:var(--muted)}.companion{min-width:110px;text-align:center;font-size:48px}.companion small{display:block;font-size:12px;color:var(--muted)}
+.tabs{display:flex;gap:7px;overflow:auto;padding-bottom:12px;margin-bottom:8px}.tab{white-space:nowrap}.tab.active{background:var(--accent);color:#17221b;border-color:transparent;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;min-width:0}.panel h3{margin:0 0 12px;font-size:17px}.column-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.count{font-size:12px;color:var(--muted);background:var(--panel2);padding:3px 8px;border-radius:20px}
+.task{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:10px;margin:8px 0;display:flex;gap:9px;align-items:flex-start}.task input[type=checkbox]{width:18px;margin:3px 0 0;accent-color:var(--accent)}.task-main{flex:1;min-width:0}.task-title{overflow-wrap:anywhere}.task.done .task-title{text-decoration:line-through;color:var(--muted)}.meta{font-size:11px;color:var(--muted);margin-top:3px}.task-actions{display:flex;gap:4px}.iconbtn{padding:4px 7px;border-radius:8px;font-size:12px}
+.formrow{display:flex;gap:8px}.formrow>*{min-width:0}.formrow input{flex:1}.muted{color:var(--muted)}.empty{color:var(--muted);font-size:13px;padding:8px 2px}.section{margin-top:16px}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.stack{display:grid;gap:10px}.label{font-size:12px;color:var(--muted);display:block;margin-bottom:5px}.chiprow{display:flex;gap:7px;flex-wrap:wrap}.chip{border-radius:99px}.chip.selected{background:var(--accent);color:#17221b;border-color:transparent;font-weight:700}.suggestion{background:var(--panel2);padding:10px;border-radius:11px;margin:7px 0;display:flex;justify-content:space-between;gap:8px;align-items:center}.routine-step{display:flex;align-items:center;gap:8px;padding:8px;background:var(--panel2);border-radius:10px;margin:6px 0}.routine-step input{width:auto}.badge{font-size:11px;background:var(--panel2);border:1px solid var(--line);padding:3px 8px;border-radius:99px;color:var(--muted)}.notice{padding:12px;border-radius:13px;background:var(--panel2);border:1px solid var(--line);color:var(--muted);font-size:13px}.reward{display:flex;align-items:center;gap:10px;background:var(--panel2);border-radius:12px;padding:10px;margin:7px 0}.reward .emoji{font-size:24px}.settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.hidden{display:none!important}.footer{text-align:center;color:var(--muted);font-size:12px;padding:25px 0 10px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.two{grid-template-columns:1fr}.hero{align-items:flex-start}.settings-grid{grid-template-columns:1fr}.wrap{padding:14px}.top{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body data-theme="calm">
+<div class="wrap">
+<header class="top">
+ <div class="brand"><div class="logo">🌱</div><div><h1>Little Steps</h1><div class="sub">Your mind, organized at your pace.</div></div></div>
+ <div class="top-actions"><button class="ghost" id="notifyBtn">🔔 Enable reminders</button><button class="ghost" id="exportBtn">↧ Export data</button></div>
+</header>
+<section class="hero">
+ <div><div class="badge">A gentle ADHD planner</div><h2 id="greeting">One thing at a time.</h2><p id="heroMessage">Small steps count. Rest counts, too.</p></div>
+ <div class="companion"><span id="heroMascot">🦊</span><small id="heroCompanion">Buddy is cheering you on</small></div>
+</section>
+<nav class="tabs" aria-label="Planner sections">
+ <button class="tab active" data-tab="today">☀️ My day</button><button class="tab" data-tab="routines">🔁 Routines</button><button class="tab" data-tab="brain">🧠 Brain dump</button><button class="tab" data-tab="rewards">✨ Interest mode</button><button class="tab" data-tab="settings">⚙️ Settings</button>
+</nav>
+
+<main>
+<section id="today" class="view">
+ <div class="two">
+  <div class="panel">
+   <h3>How's your energy?</h3><div class="chiprow" id="energyChoices">
+    <button class="chip" data-energy="high">⚡ High</button><button class="chip" data-energy="medium">🌤️ Medium</button><button class="chip" data-energy="low">🌙 Low</button><button class="chip" data-energy="none">🛌 None</button>
+   </div><p class="sub" id="energyText">Choose what feels closest. You can change it anytime.</p>
+  </div>
+  <div class="panel">
+   <h3>Today's gentle suggestion</h3><div id="energySuggestions" class="muted">Add a few tasks, then choose your energy level for suggestions.</div>
+  </div>
+ </div>
+ <div class="panel section" id="protectionBanner"><strong>🫶 You're in charge.</strong><div class="sub">When energy is low, Overwhelm Protection automatically simplifies this view. Nothing gets deleted or forgotten.</div></div>
+ <div class="panel section">
+  <h3>Add a task</h3>
+  <form id="taskForm" class="stack">
+   <div class="formrow"><input id="taskInput" placeholder="What would you like to remember?" required maxlength="180"><button class="primary">＋ Add</button></div>
+   <div class="formrow"><select id="taskBucket"><option>NOW</option><option>NEXT</option><option>LATER</option></select><input id="taskDate" type="date" aria-label="Optional due date"><select id="taskDifficulty"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Difficult</option></select></div>
+  </form>
+ </div>
+ <div class="grid section" id="taskColumns">
+  <div class="panel"><div class="column-head"><h3>🟢 NOW</h3><span class="count" id="countNOW">0</span></div><div id="listNOW"></div></div>
+  <div class="panel"><div class="column-head"><h3>🔵 NEXT</h3><span class="count" id="countNEXT">0</span></div><div id="listNEXT"></div></div>
+  <div class="panel"><div class="column-head"><h3>🟣 LATER</h3><span class="count" id="countLATER">0</span></div><div id="listLATER"></div></div>
+ </div>
+ <div class="panel section"><div class="column-head"><h3>✓ Completed</h3><button class="ghost" id="toggleCompleted">Show</button></div><div id="completedList" class="hidden"></div></div>
+</section>
+
+<section id="routines" class="view hidden">
+ <div class="two">
+  <div class="panel stack"><h3>Create a routine</h3><input id="routineName" placeholder="e.g. Morning routine"><select id="routineMode"><option value="flexible">Flexible — any order</option><option value="sequential">Sequential — one step at a time</option></select><div class="formrow"><input id="routineStepInput" placeholder="Add a step"><button id="addRoutineStep">＋</button></div><div id="routineDraft" class="muted">No steps added yet.</div><button class="primary" id="saveRoutine">Save routine</button></div>
+  <div class="panel"><h3>Routine Rescue 🛟</h3><p class="muted">Interrupted? Distracted? Lost your place? That's okay.</p><div class="stack"><button id="rescueResume">▶ Resume where I left off</button><button id="rescueSkip">↷ Skip a step</button><button id="rescueRestart">↻ Restart routine</button><button id="rescueBreak">☕ Take a break</button></div><p class="sub" id="rescueMessage">No routine has to be perfect.</p></div>
+ </div>
+ <div class="panel section"><h3>Your routines</h3><div id="routineList" class="stack empty">Your saved routines will appear here.</div></div>
+</section>
+
+<section id="brain" class="view hidden">
+ <div class="panel stack"><h3>Brain dump 🧠</h3><p class="muted">Get thoughts out of your head. They don't need to be organized yet.</p><textarea id="brainInput" placeholder="Random thought, idea, reminder, worry..."></textarea><button class="primary" id="saveBrain">Save thought</button><div id="brainList" class="stack"></div></div>
+</section>
+
+<section id="rewards" class="view hidden">
+ <div class="panel stack"><div class="column-head"><div><h3>Interest Mode ✨</h3><div class="sub">Little celebrations, never pressure.</div></div><label><input type="checkbox" id="interestToggle" style="width:auto"> Enabled</label></div>
+ <div id="interestContent"><div class="notice">Earn gentle achievements for showing up, taking care of yourself, and making progress. No streak penalties. No expiring rewards.</div><div class="two section"><div><h3>Achievements</h3><div id="achievementList"></div></div><div><h3>Collectibles</h3><div id="collectibleList"></div></div></div></div>
+ </div>
+</section>
+
+<section id="settings" class="view hidden">
+ <div class="panel stack"><h3>Comfort settings</h3><div class="settings-grid">
+  <div><label class="label" for="themeSelect">Appearance / mood</label><select id="themeSelect"><option value="calm">🌿 Calm</option><option value="focus">🎯 Focused</option><option value="overwhelmed">☁️ Overwhelmed</option><option value="energetic">⚡ Energetic</option><option value="cozy">🧸 Cozy</option><option value="low">🌙 Low battery</option><option value="light">☀️ Light</option><option value="pastel">🪻 Pastel</option><option value="adaptive">🌓 Follow device</option></select></div>
+  <div><label class="label" for="companionName">Companion name</label><input id="companionName" value="Buddy" maxlength="24"></div>
+  <div><label class="label" for="species">Companion creature</label><select id="species"><option value="🦊">🦊 Fox</option><option value="🐱">🐱 Cat</option><option value="👻">👻 Ghost</option><option value="🐉">🐉 Dragon</option><option value="🐰">🐰 Rabbit</option><option value="🤖">🤖 Robot</option><option value="🫧">🫧 Blob</option><option value="✨">✨ Custom / magical</option></select></div>
+  <div><label class="label" for="personality">Companion personality</label><select id="personality"><option>Gentle</option><option>Playful</option><option>Quiet</option><option>Energetic</option></select></div>
+  <div><label class="label" for="accessory">Accessory</label><select id="accessory"><option>Headphones</option><option>Glasses</option><option>Scarf</option><option>Beanie</option><option>Bow</option><option>None</option></select></div>
+  <div><label class="label" for="outfit">Outfit</label><select id="outfit"><option>Cozy hoodie</option><option>Fantasy outfit</option><option>Casual clothes</option><option>Pajamas</option><option>Formal outfit</option><option>None</option></select></div>
+  <div><label class="label" for="reminderTone">Reminder tone</label><select id="reminderTone"><option>Gentle</option><option>Neutral</option><option>Direct</option></select></div>
+  <div><label class="label" for="expression">Expression</label><select id="expression"><option>😊 Happy</option><option>😴 Sleepy</option><option>🤩 Excited</option><option>🥺 Concerned</option><option>😌 Relaxed</option><option>🥹 Proud</option></select></div>
+ </div>
+ <label class="chip"><input type="checkbox" id="reducedMotion" style="width:auto"> Reduce animations</label>
+ <label class="chip"><input type="checkbox" id="quietMode" style="width:auto"> Extra quiet interface (hide completed and nonessential sections)</label>
+ <button class="primary" id="saveSettings">Save comfort settings</button>
+ <div class="notice">Your tasks and settings are saved in this browser on this device. Export a backup before clearing browser data or switching devices.</div>
+ </div>
+</section>
+</main>
+<div class="footer">Little Steps · Progress without pressure · Your data stays in this browser</div>
+</div>
+<script>
+const KEY='littleStepsPlanner_v1';
+const defaults={tasks:[],energy:'medium',theme:'calm',interest:false,brain:[],routines:[],routineDraft:[],companionName:'Buddy',species:'🦊',personality:'Gentle',accessory:'Headphones',outfit:'Cozy hoodie',reminderTone:'Gentle',expression:'😊 Happy',reducedMotion:false,quietMode:false,completedOpen:false,achievements:[],unlocked:[]};
+let state={...defaults,...load()},editingRoutine=null;
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return {}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+const $=id=>document.getElementById(id);
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function applyTheme(){let t=state.theme;if(t==='adaptive'){t=matchMedia('(prefers-color-scheme: light)').matches?'light':'calm'}document.body.dataset.theme=t; if(state.reducedMotion)document.documentElement.style.scrollBehavior='auto';}
+function renderHeader(){$('heroMascot').textContent=state.species;$('heroCompanion').textContent=(state.companionName||'Your companion')+' is here';let e=state.energy;let msgs={high:'You have some fuel. Pick a meaningful step.',medium:'A balanced pace is still a good pace.',low:'Let's make things smaller and gentler.',none:'Rest is a valid plan. You do not have to earn it.'};$('heroMessage').textContent=msgs[e];$('greeting').textContent=e==='none'?'Rest is on the plan.':e==='low'?'Small is still meaningful.':'One thing at a time.'}
+function taskHTML(t){return `<div class="task ${t.done?'done':''}"><input type="checkbox" aria-label="Complete task" ${t.done?'checked':''} onchange="toggleTask('${t.id}')"><div class="task-main"><div class="task-title">${escapeHTML(t.title)}</div><div class="meta">${t.due?'Due '+escapeHTML(t.due)+' · ':''}${escapeHTML(t.difficulty)} effort</div></div><div class="task-actions"><button class="iconbtn" onclick="editTask('${t.id}')">Edit</button><button class="iconbtn danger" onclick="deleteTask('${t.id}')">×</button></div></div>`}
+function renderTasks(){['NOW','NEXT','LATER'].forEach(b=>{let arr=state.tasks.filter(t=>t.bucket===b&&!t.done);$('count'+b).textContent=arr.length;$('list'+b).innerHTML=arr.length?arr.map(taskHTML).join(''):'<div class="empty">Nothing here right now. Enjoy the breathing room.</div>'});let done=state.tasks.filter(t=>t.done);$('completedList').innerHTML=done.length?done.map(taskHTML).join(''):'<div class="empty">Completed tasks will appear here.</div>';$('completedList').classList.toggle('hidden',!state.completedOpen);$('toggleCompleted').textContent=state.completedOpen?'Hide':'Show';$('taskColumns').classList.toggle('hidden',state.energy==='low'||state.energy==='none');if(state.energy==='low'||state.energy==='none')$('protectionBanner').innerHTML='<strong>🫶 Overwhelm Protection is on.</strong><div class="sub">Your full task list is safely tucked away. Use the energy suggestions below; switch back to medium or high to see all tasks. Nothing has been deleted.</div>'}
+function renderEnergy(){document.querySelectorAll('[data-energy]').forEach(b=>b.classList.toggle('selected',b.dataset.energy===state.energy));let map={high:['hard','medium','easy'],medium:['medium','easy'],low:['easy'],none:[]};let eligible=state.tasks.filter(t=>!t.done&&map[state.energy].includes(t.difficulty)).slice(0,state.energy==='high'?4:state.energy==='medium'?3:2);let text=state.energy==='none'?'<div class="notice">🛌 Your plan can simply be rest. No tasks are required.</div>':eligible.length?eligible.map(t=>`<div class="suggestion"><span>${escapeHTML(t.title)} <small class="muted">· ${t.difficulty}</small></span><button onclick="moveTask('${t.id}','NOW')">Move to NOW</button></div>`).join(''):'<div class="muted">No matching tasks yet. Add a task and choose its effort level. You can also rest.</div>';$('energySuggestions').innerHTML=text;$('energyText').textContent=state.energy==='low'||state.energy==='none'?'Overwhelm Protection is automatically active. Your complete task list stays saved.':'Suggestions are based on the effort level you assigned to tasks.'}
+function renderBrain(){$('brainList').innerHTML=state.brain.map((x,i)=>`<div class="suggestion"><span>${escapeHTML(x)}</span><button class="danger" onclick="deleteBrain(${i})">Delete</button></div>`).join('')||'<div class="empty">Your thoughts will be kept here.</div>'}
+function renderRoutineDraft(){$('routineDraft').innerHTML=state.routineDraft.map((s,i)=>`<div class="routine-step"><span>${i+1}. ${escapeHTML(s)}</span><button class="iconbtn danger" onclick="removeDraft(${i})">×</button></div>`).join('')||'No steps added yet.'}
+function renderRoutines(){$('routineList').innerHTML=state.routines.map((r,i)=>`<div class="panel"><div class="column-head"><div><strong>${escapeHTML(r.name)}</strong> <span class="badge">${r.mode}</span></div><button class="danger" onclick="deleteRoutine(${i})">Delete</button></div><div class="sub">Adapted for: ${state.energy} energy</div>${r.steps.map((s,j)=>{let include=state.energy==='high'||(state.energy==='medium'?j<Math.max(2,Math.ceil(r.steps.length*.7)):state.energy==='low'?j<Math.min(2,r.steps.length):j<1);return include?`<label class="routine-step"><input type="checkbox" ${r.done?.includes(j)?'checked':''} ${r.mode==='sequential'&&j>0&&!r.done?.includes(j-1)?'disabled':''} onchange="toggleRoutineStep(${i},${j})"><span>${escapeHTML(s)}</span></label>`:''}).join('')}<div class="sub">${r.steps.filter((s,j)=>r.done?.includes(j)).length}/${r.steps.length} steps checked · ${state.energy==='none'?'Rest is okay; routine paused.':'Showing an energy-adjusted version'}</div></div>`).join('')||'<div class="empty">Create your first routine when you're ready.</div>'}
+function renderRewards(){ $('interestToggle').checked=state.interest;$('interestContent').classList.toggle('hidden',!state.interest);let ach=[['🌱','First Step','Complete your first task',state.tasks.some(t=>t.done)],['🧠','Brain Unloaded','Save a brain-dump thought',state.brain.length>0],['🔁','Routine Explorer','Create a routine',state.routines.length>0],['🧸','Taking Care','Choose low or no energy',state.energy==='low'||state.energy==='none'],['⭐','Little Victories','Complete five tasks',state.tasks.filter(t=>t.done).length>=5]];$('achievementList').innerHTML=ach.map(([e,n,d,ok])=>`<div class="reward"><span class="emoji">${e}</span><div><strong>${n}</strong><div class="sub">${d}</div></div><span class="badge">${ok?'Unlocked':'Not yet'}</span></div>`).join('');let rewards=[['🎧','Headphones'],['🧣','Cozy scarf'],['🌟','Star pin'],['🧢','Beanie']];$('collectibleList').innerHTML=rewards.map(([e,n],i)=>`<div class="reward"><span class="emoji">${e}</span><strong>${n}</strong><span class="badge">${state.tasks.filter(t=>t.done).length>=(i+1)*2?'Available':'Surprise'}</span></div>`).join('')}
+function renderSettings(){$('themeSelect').value=state.theme;$('companionName').value=state.companionName;$('species').value=state.species;$('personality').value=state.personality;$('accessory').value=state.accessory;$('outfit').value=state.outfit;$('reminderTone').value=state.reminderTone;$('expression').value=state.expression;$('reducedMotion').checked=state.reducedMotion;$('quietMode').checked=state.quietMode}
+function render(){applyTheme();renderHeader();renderTasks();renderEnergy();renderBrain();renderRoutineDraft();renderRoutines();renderRewards();renderSettings();save()}
+function toggleTask(id){let t=state.tasks.find(x=>x.id===id);if(t)t.done=!t.done;render()}
+function deleteTask(id){state.tasks=state.tasks.filter(t=>t.id!==id);render()}
+function editTask(id){let t=state.tasks.find(x=>x.id===id);if(!t)return;let title=prompt('Edit task',t.title);if(title===null)return;if(!title.trim())return;let bucket=prompt('Move to NOW, NEXT, or LATER?',t.bucket);if(bucket&&['NOW','NEXT','LATER'].includes(bucket.toUpperCase()))t.bucket=bucket.toUpperCase();t.title=title.trim();render()}
+function moveTask(id,b){let t=state.tasks.find(x=>x.id===id);if(t)t.bucket=b;render()}
+$('taskForm').addEventListener('submit',e=>{e.preventDefault();let title=$('taskInput').value.trim();if(!title)return;state.tasks.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),title,bucket:$('taskBucket').value,due:$('taskDate').value,difficulty:$('taskDifficulty').value,done:false});$('taskInput').value='';$('taskDate').value='';render()});
+document.querySelectorAll('[data-energy]').forEach(b=>b.addEventListener('click',()=>{state.energy=b.dataset.energy;render()}));
+$('toggleCompleted').onclick=()=>{state.completedOpen=!state.completedOpen;render()};
+$('addRoutineStep').onclick=()=>{let s=$('routineStepInput').value.trim();if(s){state.routineDraft.push(s);$('routineStepInput').value='';renderRoutineDraft();save()}};
+$('routineStepInput').addEventListener('keydown',e=>{if(e.key==='Enter'){$('addRoutineStep').click()}});
+function removeDraft(i){state.routineDraft.splice(i,1);renderRoutineDraft();save()}
+$('saveRoutine').onclick=()=>{let name=$('routineName').value.trim();if(!name||!state.routineDraft.length){alert('Add a routine name and at least one step.');return}state.routines.push({name,mode:$('routineMode').value,steps:[...state.routineDraft],done:[]});state.routineDraft=[];$('routineName').value='';render()};
+function deleteRoutine(i){state.routines.splice(i,1);render()}
+function toggleRoutineStep(i,j){let r=state.routines[i];r.done=r.done||[];r.done.includes(j)?r.done=r.done.filter(x=>x!==j):r.done.push(j);render()}
+$('rescueResume').onclick=()=>{$('rescueMessage').textContent='You can pick up from the next unchecked step. No rush.'};
+$('rescueSkip').onclick=()=>{$('rescueMessage').textContent='Skipping a step is allowed. Your routine still counts.'};
+$('rescueRestart').onclick=()=>{$('rescueMessage').textContent='Fresh start. Your previous progress is still okay.'};
+$('rescueBreak').onclick=()=>{$('rescueMessage').textContent='Break time. Your routine can wait. ☕'};
+$('saveBrain').onclick=()=>{let v=$('brainInput').value.trim();if(v){state.brain.unshift(v);$('brainInput').value='';render()}};
+function deleteBrain(i){state.brain.splice(i,1);render()}
+$('interestToggle').onchange=e=>{state.interest=e.target.checked;render()};
+$('themeSelect').onchange=e=>{state.theme=e.target.value;render()};
+$('saveSettings').onclick=()=>{['companionName','species','personality','accessory','outfit','reminderTone','expression'].forEach(k=>state[k]=$(k).value);state.reducedMotion=$('reducedMotion').checked;state.quietMode=$('quietMode').checked;render();alert('Comfort settings saved!')};
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.tab))});
+$('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='little-steps-backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('notifyBtn').onclick=async()=>{if(!('Notification'in window)){alert('This browser does not support notifications.');return}let p=await Notification.requestPermission();alert(p==='granted'?'Notifications enabled. You can receive reminders from this browser when scheduled reminder support is added.':'Notifications were not enabled.')};
+render();
+</script>
+</body>
+</html>
